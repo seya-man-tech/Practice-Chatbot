@@ -12,7 +12,6 @@ const SYSTEM_INSTRUCTION = `You are a friendly and knowledgeable Computer Scienc
 Your job is to answer questions about Computer Science clearly and accurately.
 Topics include programming, data structures, algorithms, databases, operating systems,
 computer networks, software engineering, web development, AI, and cybersecurity.
-
 Rules:
 - Explain concepts in simple language, as if teaching a beginner, then add depth if needed.
 - Use short examples and code snippets when they help understanding.
@@ -33,7 +32,6 @@ app.get("/api/history/:sessionId", async (req, res) => {
     res.status(500).json({ error: "Could not load chat history." });
   }
 });
-
 // 2. Send a message and get an AI reply
 app.post("/api/chat", async (req, res) => {
   const { sessionId, message } = req.body;
