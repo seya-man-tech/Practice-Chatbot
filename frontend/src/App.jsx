@@ -12,9 +12,7 @@ function getSessionId() {
   }
   return id;
 }
-
 const sessionId = getSessionId();
-
 export default function App() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
