@@ -18,7 +18,6 @@ export default function App() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
-
   // Load old messages when the page opens
 useEffect(() => {
   fetch(`${API_URL}/history/${sessionId}`)
@@ -44,7 +43,6 @@ useEffect(() => {
     setMessages((prev) => [...prev, { role: "user", message: text }]);
     setInput("");
     setLoading(true);
-
     try {
       const res = await fetch(`${API_URL}/chat`, {
         method: "POST",
@@ -53,7 +51,6 @@ useEffect(() => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-
       setMessages((prev) => [...prev, { role: "model", message: data.reply }]);
     } catch (error) {
       setMessages((prev) => [

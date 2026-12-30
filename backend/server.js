@@ -41,7 +41,6 @@ app.post("/api/chat", async (req, res) => {
       .status(400)
       .json({ error: "sessionId and message are required." });
   }
-
   try {
     // Load the last 20 messages so Gemini remembers the conversation
     const [rows] = await pool.query(
@@ -49,7 +48,6 @@ app.post("/api/chat", async (req, res) => {
       [sessionId],
     );
     rows.reverse();
-
     // Convert database rows into the format Gemini expects
     const contents = rows.map((row) => ({
       role: row.role,
@@ -63,15 +61,12 @@ app.post("/api/chat", async (req, res) => {
       contents: contents,
       config: { systemInstruction: SYSTEM_INSTRUCTION },
     });
-
     const reply = response.text;
-
     // Save both messages
     await pool.query(
       "INSERT INTO chat_history (session_id, role, message) VALUES (?, 'user', ?), (?, 'model', ?)",
       [sessionId, message, sessionId, reply],
     );
-
     res.json({ reply });
   } catch (error) {
     console.error("Chat error:", error);
@@ -80,7 +75,6 @@ app.post("/api/chat", async (req, res) => {
       .json({ error: "Something went wrong while generating a reply." });
   }
 });
-
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
